@@ -1,8 +1,8 @@
 {
   "sample": false,
-  "updated_at": "2026-12-04T20:04+09:00",
-  "data_through": "2026-12-03",
-  "rows": 173,
+  "updated_at": "2026-12-05T12:42+09:00",
+  "data_through": "2026-12-04",
+  "rows": 174,
   "target_rows": 139,
   "earliest_date": "2023-01-25",
   "company_names": [
@@ -16,13 +16,16 @@
   "windows_done": 144,
   "windows_total": 144,
   "this_run": {
-    "ok": 9,
-    "failed": 0,
+    "ok": 7,
+    "failed": 2,
     "stopped": "",
-    "minutes": 0.5,
-    "avg_ok_sec": 3.6
+    "minutes": 3.0,
+    "avg_ok_sec": 8.0
   },
-  "errors": [],
+  "errors": [
+    "prdctIdntNoNm=지슨 2026-11: getDlvrReqDtlInfoList: 실패 TimeoutError: timed out (61s)",
+    "prdctIdntNoNm=지슨 2026-10: getDlvrReqDtlInfoList: 실패 TimeoutError: timed out (61s)"
+  ],
   "unmapped_fields": [],
   "api_calls": 9
 }
