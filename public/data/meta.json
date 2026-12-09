@@ -1,8 +1,8 @@
 {
   "sample": false,
-  "updated_at": "2026-12-08T16:43+09:00",
-  "data_through": "2026-12-07",
-  "rows": 175,
+  "updated_at": "2026-12-09T15:46+09:00",
+  "data_through": "2026-12-08",
+  "rows": 176,
   "target_rows": 140,
   "earliest_date": "2023-01-25",
   "company_names": [
@@ -19,8 +19,8 @@
     "ok": 9,
     "failed": 0,
     "stopped": "",
-    "minutes": 0.6,
-    "avg_ok_sec": 4.3
+    "minutes": 0.7,
+    "avg_ok_sec": 4.4
   },
   "errors": [],
   "unmapped_fields": [],
