@@ -1,7 +1,7 @@
 {
   "sample": false,
-  "updated_at": "2026-12-16T01:03+09:00",
-  "data_through": "2026-12-14",
+  "updated_at": "2026-12-16T18:51+09:00",
+  "data_through": "2026-12-15",
   "rows": 179,
   "target_rows": 140,
   "earliest_date": "2023-01-25",
@@ -19,8 +19,8 @@
     "ok": 9,
     "failed": 0,
     "stopped": "",
-    "minutes": 1.2,
-    "avg_ok_sec": 8.2
+    "minutes": 0.7,
+    "avg_ok_sec": 4.7
   },
   "errors": [],
   "unmapped_fields": [],
