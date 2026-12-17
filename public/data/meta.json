@@ -1,7 +1,7 @@
 {
   "sample": false,
-  "updated_at": "2026-12-16T18:51+09:00",
-  "data_through": "2026-12-15",
+  "updated_at": "2026-12-17T11:27+09:00",
+  "data_through": "2026-12-16",
   "rows": 179,
   "target_rows": 140,
   "earliest_date": "2023-01-25",
@@ -16,13 +16,15 @@
   "windows_done": 144,
   "windows_total": 144,
   "this_run": {
-    "ok": 9,
-    "failed": 0,
+    "ok": 8,
+    "failed": 1,
     "stopped": "",
-    "minutes": 0.7,
-    "avg_ok_sec": 4.7
+    "minutes": 1.7,
+    "avg_ok_sec": 4.9
   },
-  "errors": [],
+  "errors": [
+    "prdctClsfcNoNm=도청방지기 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)"
+  ],
   "unmapped_fields": [],
   "api_calls": 9
 }
