@@ -1,9 +1,9 @@
 {
   "sample": false,
-  "updated_at": "2026-12-18T10:31+09:00",
-  "data_through": "2026-12-17",
-  "rows": 179,
-  "target_rows": 140,
+  "updated_at": "2026-12-19T10:19+09:00",
+  "data_through": "2026-12-18",
+  "rows": 180,
+  "target_rows": 141,
   "earliest_date": "2023-01-25",
   "company_names": [
     "지슨"
@@ -16,15 +16,13 @@
   "windows_done": 144,
   "windows_total": 144,
   "this_run": {
-    "ok": 8,
-    "failed": 1,
+    "ok": 9,
+    "failed": 0,
     "stopped": "",
-    "minutes": 1.7,
-    "avg_ok_sec": 4.9
+    "minutes": 1.1,
+    "avg_ok_sec": 7.2
   },
-  "errors": [
-    "prdctClsfcNoNm=도청방지기 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)"
-  ],
+  "errors": [],
   "unmapped_fields": [],
   "api_calls": 9
 }

@@ -15,11 +15,60 @@
    "keys": []
   },
   "spec_thng": {
-   "ok": 17,
-   "failed": 1,
-   "rows": 0,
+   "ok": 18,
+   "failed": 0,
+   "rows": 1,
    "kw_param": "prdctClsfcNoNm",
-   "keys": []
+   "keys": [
+    "asignBdgtAmt",
+    "bfSpecRgstNo",
+    "bidNtceNoList",
+    "bsnsDivNm",
+    "chgDt",
+    "dlvrDaynum",
+    "dlvrTmlmtDt",
+    "ofclNm",
+    "ofclTelNo",
+    "opninRgstClseDt",
+    "orderInsttNm",
+    "prdctClsfcNoNm",
+    "prdctDtlList",
+    "rcptDt",
+    "refNo",
+    "rgstDt",
+    "rlDminsttNm",
+    "specDocFileUrl1",
+    "specDocFileUrl2",
+    "specDocFileUrl3",
+    "specDocFileUrl4",
+    "specDocFileUrl5",
+    "swBizObjYn"
+   ],
+   "first": {
+    "bsnsDivNm": "물품",
+    "refNo": "안보수사지휘과-3650",
+    "prdctClsfcNoNm": "도청방지 장비 구매",
+    "orderInsttNm": "조달청 서울지방조달청",
+    "rlDminsttNm": "경찰청",
+    "asignBdgtAmt": "171884120",
+    "rcptDt": "2026-11-23 09:49:31",
+    "opninRgstClseDt": "2026-11-28 23:59:00",
+    "ofclTelNo": "070-4056-8751",
+    "ofclNm": "김경현",
+    "swBizObjYn": "N",
+    "dlvrTmlmtDt": "",
+    "dlvrDaynum": "30",
+    "bfSpecRgstNo": "R26BD00304534",
+    "specDocFileUrl1": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00304534&fileType=BFDTL&fileSeq=1",
+    "specDocFileUrl2": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00304534&fileType=BFDTL&fileSeq=2",
+    "specDocFileUrl3": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00304534&fileType=BFDTL&fileSeq=3",
+    "specDocFileUrl4": "",
+    "specDocFileUrl5": "",
+    "prdctDtlList": "[1^4322152701^도청방지기],[2^4322152701^도청방지기]",
+    "rgstDt": "2026-11-23 09:49:29",
+    "chgDt": "2026-11-23 09:49:31",
+    "bidNtceNoList": "R26BK01891042"
+   }
   },
   "spec_servc": {
    "ok": 18,
@@ -43,13 +92,10 @@
   },
   "award_thng": {
    "ok": 0,
-   "failed": 0,
+   "failed": 1,
    "rows": 0,
    "kw_param": null,
-   "keys": [],
-   "variant_totals": {
-    "dt": "getScsbidListSttusThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)"
-   }
+   "keys": []
   },
   "award_servc": {
    "ok": 0,
@@ -190,15 +236,14 @@
  "errors": [
   "bid_thng 시험: getBidPblancListInfoThngPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden (0s)",
   "bid_servc 시험: getBidPblancListInfoServcPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden (0s)",
-  "spec_thng|도청방지|2026-11: getPublicPrcureThngInfoThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
   "cntrct_thng: 날짜 조건으로 조회되는 자료가 없음 {'date': 0, 'dt': 0, 'date2': 0, 'both': 0}",
-  "award_thng: 날짜 조건으로 조회되는 자료가 없음 {'dt': 'getScsbidListSttusThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)'}",
+  "award_thng 시험: getScsbidListSttusThngPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden (0s)",
   "award_servc 시험: getScsbidListSttusServcPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden (0s)"
  ],
  "stopped": "",
  "rows": 9,
- "api_calls": 65,
- "minutes": 3.4,
+ "api_calls": 66,
+ "minutes": 0.8,
  "keywords": [
   "불법촬영",
   "불법카메라",
@@ -210,5 +255,5 @@
   "부정행위",
   "백도어"
  ],
- "updated_at": "2026-12-18T10:34+09:00"
+ "updated_at": "2026-12-19T10:19+09:00"
 }
