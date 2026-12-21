@@ -1,7 +1,7 @@
 {
   "sample": false,
-  "updated_at": "2026-12-20T09:59+09:00",
-  "data_through": "2026-12-19",
+  "updated_at": "2026-12-21T10:26+09:00",
+  "data_through": "2026-12-20",
   "rows": 180,
   "target_rows": 141,
   "earliest_date": "2023-01-25",
@@ -16,13 +16,23 @@
   "windows_done": 144,
   "windows_total": 144,
   "this_run": {
-    "ok": 9,
-    "failed": 0,
+    "ok": 0,
+    "failed": 9,
     "stopped": "",
-    "minutes": 0.9,
-    "avg_ok_sec": 6.2
+    "minutes": 9.3,
+    "avg_ok_sec": 0.0
   },
-  "errors": [],
+  "errors": [
+    "prdctIdntNoNm=지슨 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=도청방지기 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=불법촬영카메라탐지기 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctIdntNoNm=지슨 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=도청방지기 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=불법촬영카메라탐지기 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctIdntNoNm=지슨 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=도청방지기 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=불법촬영카메라탐지기 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)"
+  ],
   "unmapped_fields": [],
   "api_calls": 9
 }
