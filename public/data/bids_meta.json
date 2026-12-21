@@ -22,19 +22,19 @@
   },
   "spec_thng": {
    "ok": 0,
-   "failed": 6,
+   "failed": 0,
    "rows": 0,
-   "kw_param": "prdctClsfcNoNm",
+   "kw_param": null,
    "keys": [],
-   "note": "연속 6회 실패로 중단"
+   "note": "오늘은 건너뜀(앞선 실행에서 응답 없음)"
   },
   "spec_servc": {
    "ok": 0,
-   "failed": 6,
+   "failed": 0,
    "rows": 0,
-   "kw_param": "prdctClsfcNoNm",
+   "kw_param": null,
    "keys": [],
-   "note": "연속 6회 실패로 중단"
+   "note": "오늘은 건너뜀(앞선 실행에서 응답 없음)"
   },
   "cntrct_thng": {
    "ok": 0,
@@ -43,10 +43,7 @@
    "kw_param": null,
    "keys": [],
    "variant_totals": {
-    "date": "getCntrctInfoListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-    "dt": "getCntrctInfoListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-    "date2": "getCntrctInfoListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-    "both": "getCntrctInfoListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)"
+    "date": "getCntrctInfoListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)"
    }
   },
   "award_thng": {
@@ -71,35 +68,30 @@
   },
   "plan_thng": {
    "ok": 0,
-   "failed": 0,
+   "failed": 6,
    "rows": 0,
    "kw_param": "bizNm",
-   "keys": []
+   "keys": [],
+   "note": "연속 6회 실패로 중단"
   }
  },
  "errors": [
   "bid_thng: 날짜 조건으로 조회되는 자료가 없음 {'dt': 'getBidPblancListInfoThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)'}",
   "bid_servc: 날짜 조건으로 조회되는 자료가 없음 {'dt': 'getBidPblancListInfoServcPPSSrch: 실패 URLError: <urlopen error timed out> (60s)'}",
-  "spec_thng|불법촬영|2026-12: getPublicPrcureThngInfoThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-  "spec_thng|불법카메라|2026-12: getPublicPrcureThngInfoThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-  "spec_thng|몰래카메라|2026-12: getPublicPrcureThngInfoThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-  "spec_thng|무선도청|2026-12: getPublicPrcureThngInfoThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-  "spec_thng|도청탐지|2026-12: getPublicPrcureThngInfoThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-  "spec_thng|도청방지|2026-12: getPublicPrcureThngInfoThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-  "spec_servc|불법촬영|2026-12: getPublicPrcureThngInfoServcPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-  "spec_servc|불법카메라|2026-12: getPublicPrcureThngInfoServcPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-  "spec_servc|몰래카메라|2026-12: getPublicPrcureThngInfoServcPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-  "spec_servc|무선도청|2026-12: getPublicPrcureThngInfoServcPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-  "spec_servc|도청탐지|2026-12: getPublicPrcureThngInfoServcPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-  "spec_servc|도청방지|2026-12: getPublicPrcureThngInfoServcPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
-  "cntrct_thng: 날짜 조건으로 조회되는 자료가 없음 {'date': 'getCntrctInfoListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)', 'dt': 'getCntrctInfoListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)', 'date2': 'getCntrctInfoListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)', 'both': 'getCntrctInfoListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)'}",
+  "cntrct_thng: 날짜 조건으로 조회되는 자료가 없음 {'date': 'getCntrctInfoListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)'}",
   "award_thng: 날짜 조건으로 조회되는 자료가 없음 {'dt': 'getScsbidListSttusThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)'}",
-  "award_servc: 날짜 조건으로 조회되는 자료가 없음 {'dt': 'getScsbidListSttusServcPPSSrch: 실패 URLError: <urlopen error timed out> (60s)'}"
+  "award_servc: 날짜 조건으로 조회되는 자료가 없음 {'dt': 'getScsbidListSttusServcPPSSrch: 실패 URLError: <urlopen error timed out> (60s)'}",
+  "plan_thng|불법촬영|2026-12: getOrderPlanSttusListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
+  "plan_thng|불법카메라|2026-12: getOrderPlanSttusListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
+  "plan_thng|몰래카메라|2026-12: getOrderPlanSttusListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
+  "plan_thng|무선도청|2026-12: getOrderPlanSttusListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
+  "plan_thng|도청탐지|2026-12: getOrderPlanSttusListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
+  "plan_thng|도청방지|2026-12: getOrderPlanSttusListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)"
  ],
- "stopped": "시간 한도 20분",
+ "stopped": "",
  "rows": 9,
- "api_calls": 20,
- "minutes": 20.7,
+ "api_calls": 11,
+ "minutes": 11.4,
  "keywords": [
   "불법촬영",
   "불법카메라",
@@ -111,5 +103,5 @@
   "부정행위",
   "백도어"
  ],
- "updated_at": "2026-12-21T10:46+09:00"
+ "updated_at": "2026-12-21T13:48+09:00"
 }

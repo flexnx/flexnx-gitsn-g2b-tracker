@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "updated_at": "2026-12-21T10:26+09:00",
+  "updated_at": "2026-12-21T13:37+09:00",
   "data_through": "2026-12-20",
   "rows": 180,
   "target_rows": 141,
@@ -10,29 +10,97 @@
   ],
   "categories": [
     "도청방지기",
-    "불법촬영카메라탐지기"
+    "불법촬영카메라탐지기",
+    "보안소프트웨어",
+    "바이러스보호소프트웨어",
+    "암호화소프트웨어",
+    "인증서버소프트웨어",
+    "접근제어",
+    "방화벽",
+    "침입방지",
+    "침입탐지",
+    "가상사설망",
+    "네트워크보안",
+    "통합위협",
+    "보안용카메라",
+    "영상감시장치",
+    "디지털비디오레코더",
+    "출입통제시스템",
+    "지문인식",
+    "얼굴인식"
   ],
-  "backfill_incomplete": false,
+  "groups": [
+    {
+      "name": "도청·불법촬영 탐지",
+      "keywords": [
+        "도청방지기",
+        "불법촬영카메라탐지기"
+      ],
+      "rows": 180
+    },
+    {
+      "name": "보안 소프트웨어",
+      "keywords": [
+        "보안소프트웨어",
+        "바이러스보호소프트웨어",
+        "암호화소프트웨어",
+        "인증서버소프트웨어",
+        "접근제어"
+      ],
+      "rows": 0
+    },
+    {
+      "name": "네트워크 보안 장비",
+      "keywords": [
+        "방화벽",
+        "침입방지",
+        "침입탐지",
+        "가상사설망",
+        "네트워크보안",
+        "통합위협"
+      ],
+      "rows": 0
+    },
+    {
+      "name": "물리보안(CCTV·출입통제)",
+      "keywords": [
+        "보안용카메라",
+        "영상감시장치",
+        "디지털비디오레코더",
+        "출입통제시스템",
+        "지문인식",
+        "얼굴인식"
+      ],
+      "rows": 0
+    }
+  ],
+  "makers": 2,
+  "too_broad": {},
+  "query_stats": {},
+  "backfill_incomplete": true,
   "windows_done": 144,
-  "windows_total": 144,
+  "windows_total": 960,
   "this_run": {
     "ok": 0,
-    "failed": 9,
-    "stopped": "",
-    "minutes": 9.3,
+    "failed": 12,
+    "stopped": "연속 12회 실패 — API 응답 없음",
+    "minutes": 12.4,
     "avg_ok_sec": 0.0
   },
   "errors": [
     "prdctIdntNoNm=지슨 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
     "prdctClsfcNoNm=도청방지기 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
     "prdctClsfcNoNm=불법촬영카메라탐지기 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctIdntNoNm=지슨 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=도청방지기 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=불법촬영카메라탐지기 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctIdntNoNm=지슨 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=도청방지기 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=불법촬영카메라탐지기 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)"
+    "prdctClsfcNoNm=보안소프트웨어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=바이러스보호소프트웨어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=암호화소프트웨어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=인증서버소프트웨어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=접근제어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=방화벽 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=침입방지 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=침입탐지 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=가상사설망 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)"
   ],
   "unmapped_fields": [],
-  "api_calls": 9
+  "api_calls": 12
 }
