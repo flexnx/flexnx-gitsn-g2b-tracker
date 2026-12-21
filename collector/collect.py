@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""지슨 나라장터 종합쇼핑몰 납품요구 수집기.
+"""나라장터 종합쇼핑몰 납품요구 수집기 (지슨 + 보안 제품군 전체 업체).
 
 사용법
   python collector/collect.py probe     # 1회: 지슨 계약번호·품명 탐색 + 응답 필드 확인
   python collector/collect.py collect   # 매일: 납품요구 상세 수집 → public/data/*.json
+
+제품군은 아래 DEFAULT_GROUPS(또는 config.json 의 "groups")의 품명 키워드로 정한다.
+키워드는 품명 부분 일치로 조회되며, 그 품명으로 납품요구를 받은 모든 업체가 수집된다.
 
 환경변수 DATA_GO_KR_KEY 에 공공데이터포털 일반 인증키(Decoding)를 넣는다.
 """
@@ -67,7 +70,7 @@ def num(v):
         return 0.0
 
 
-def call(operation, params, timeout=60, tries=1, base=None, keyname="serviceKey"):
+def call(operation, params, timeout=60, tries=1, base=None, keyname="serviceKey", scheme="http"):
     """한 페이지 호출. (items, totalCount) 반환."""
     key = os.environ.get("DATA_GO_KR_KEY")
     if not key:
@@ -75,17 +78,25 @@ def call(operation, params, timeout=60, tries=1, base=None, keyname="serviceKey"
     if CALLS["n"] >= CFG["max_calls_per_run"]:
         raise RuntimeError("CALL_BUDGET")
     q = {keyname: key, "type": "json", **params}
-    root = (base or CFG["base_url"]).replace("https://apis.data.go.kr", "http://apis.data.go.kr")
+    root = re.sub(r"^https?://", scheme + "://", base or CFG["base_url"])
     url = f'{root}/{operation}?{urllib.parse.urlencode(q)}'
     last = None
     for attempt in range(tries):
         CALLS["n"] += 1
         t0 = time.time()
         try:
-            with urllib.request.urlopen(url, timeout=timeout) as r:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) g2b-tracker/1.0", "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 text = r.read().decode("utf-8", "replace")
         except Exception as e:  # 시간 초과, 연결 끊김 등
-            last = f"{type(e).__name__}: {str(e)[:80]} ({time.time() - t0:.0f}s)"
+            body = ""
+            if isinstance(e, urllib.error.HTTPError):
+                try:
+                    body = " | " + re.sub(r"\s+", " ", e.read().decode("utf-8", "replace"))[:160]
+                except Exception:
+                    pass
+            last = f"{type(e).__name__}: {str(e)[:80]}{body} ({time.time() - t0:.0f}s)"
             time.sleep(2 * (attempt + 1))
             continue
         CALLS["ok_sec"] = CALLS.get("ok_sec", 0) + (time.time() - t0)
@@ -189,6 +200,77 @@ def is_target(vendor):
     return any(v == c or v.startswith(c) for c in CFG["company_names"])
 
 
+# ---------- 제품군·제조사 ----------
+# keywords: 품명(prdctClsfcNoNm) 부분 일치 조회어. exclude: 걸러낼 품명 정규식.
+DEFAULT_GROUPS = [
+    {"name": "도청·불법촬영 탐지", "keywords": ["도청방지기", "불법촬영카메라탐지기"]},
+    {"name": "보안 소프트웨어",
+     "keywords": ["보안소프트웨어", "바이러스보호소프트웨어", "암호화소프트웨어",
+                  "인증서버소프트웨어", "접근제어"],
+     "exclude": r"카메라|출입"},
+    {"name": "네트워크 보안 장비",
+     "keywords": ["방화벽", "침입방지", "침입탐지", "가상사설망", "네트워크보안", "통합위협"],
+     "exclude": r"카메라|감지기|경보"},
+    # aggregate: 건수가 많아 상장사만 건별로 남기고 나머지는 업체·월 단위로 합산해 저장한다.
+    {"name": "물리보안(CCTV·출입통제)",
+     "keywords": ["보안용카메라", "영상감시장치", "디지털비디오레코더", "출입통제시스템",
+                  "지문인식", "얼굴인식"],
+     "aggregate": True},
+]
+GROUPS = CFG.get("groups") or DEFAULT_GROUPS
+# 상장사(코스피·코스닥) 표시용. 이름 기준이며 필요하면 config.json "listed" 로 바꾼다.
+DEFAULT_LISTED = ["지슨", "안랩", "지니언스", "윈스", "윈스테크넷", "파이오링크", "이글루코퍼레이션",
+                  "휴네시온", "한싹", "모니터랩", "엑스게이트", "소프트캠프", "파수", "지란지교시큐리티",
+                  "수산아이앤티", "신시웨이", "드림시큐리티", "라온시큐어", "시큐브", "샌즈랩",
+                  "SGA솔루션즈", "케이사인", "아톤", "한국정보인증", "한컴위드", "싸이버원",
+                  "에스투더블유", "이스트소프트", "플랜티넷", "오픈베이스", "인스피언",
+                  "아이디스", "슈프리마", "트루엔", "한화비전", "포커스에이아이", "인콘",
+                  "하이트론씨스템즈", "아이티엑스에이아이", "코콤", "유니온커뮤니티", "에스원",
+                  "씨유박스", "알체라"]
+ALIASES = {"ahnlab": "안랩", "genians": "지니언스", "wins": "윈스", "piolink": "파이오링크",
+           "igloo": "이글루코퍼레이션", "이글루시큐리티": "이글루코퍼레이션", "monitorapp": "모니터랩",
+           "axgate": "엑스게이트", "softcamp": "소프트캠프", "fasoo": "파수", "gitsn": "지슨",
+           "sga솔루션즈": "SGA솔루션즈", "에스지에이솔루션즈": "SGA솔루션즈", "s2w": "에스투더블유", "idis": "아이디스", "suprema": "슈프리마", "truen": "트루엔",
+           "itx-ai": "아이티엑스에이아이", "하이트론": "하이트론씨스템즈", "hanwha vision": "한화비전"}
+
+
+def clean_name(v):
+    v = re.sub(r"\(주\)|\(유\)|㈜|주식회사|유한회사", "", v or "")
+    return re.sub(r"\s+", " ", v).strip()
+
+
+def nkey(v):
+    return clean_name(v).replace(" ", "").lower()
+
+
+LISTED = {nkey(x) for x in (CFG.get("listed") or DEFAULT_LISTED)}
+
+
+def maker_of(item_name, vendor):
+    """규격명은 '품명, 제조사, 모델, 규격' 순서다. 둘째 토막을 제조사로 본다."""
+    parts = [x.strip() for x in (item_name or "").split(",")]
+    m = clean_name(parts[1]) if len(parts) >= 3 and parts[1] else clean_name(vendor)
+    return ALIASES.get(nkey(m), m)
+
+
+def group_of(r):
+    text = " ".join(str(r.get(k) or "") for k in ("category", "class_name"))
+    text += " " + (r.get("item_name") or "").split(",")[0]
+    for g in GROUPS:
+        if g.get("exclude") and re.search(g["exclude"], text):
+            continue
+        if any(k in text for k in g["keywords"]):
+            return g["name"]
+    return GROUPS[0]["name"] if r.get("is_target") else "기타"
+
+
+def enrich(r):
+    r["maker"] = maker_of(r.get("item_name"), r.get("vendor"))
+    r["group"] = group_of(r)
+    r["listed"] = nkey(r["maker"]) in LISTED or nkey(r.get("vendor")) in LISTED
+    return r
+
+
 def normalize(item):
     vendor = pick(item, "vendor") or ""
     text = " ".join(
@@ -213,6 +295,7 @@ def normalize(item):
         "vendor": vendor,
         "is_target": is_target(vendor),
         "category": pick(item, "category") or pick(item, "class_name") or "",
+        "class_name": pick(item, "class_name") or "",
         "item_name": pick(item, "item_name") or "",
         "family": product_family(text),
         "contract_no": str(pick(item, "contract_no") or ""),
@@ -342,6 +425,9 @@ def collect():
         for r in json.loads(out.read_text(encoding="utf-8")):
             if r.get("contract_no") == "SAMPLE":
                 continue
+            if r.get("agg"):
+                rows[("AGG", r["q"], r["date"][:7], r["maker"] + "|" + r["org_type"])] = r
+                continue
             rows[(r["req_no"], r["seq"], r["contract_no"], r["item_name"])] = r
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
     if state.get("_v") != 2:
@@ -351,28 +437,71 @@ def collect():
     refresh_from = end - dt.timedelta(days=CFG["refresh_days"])
     op = CFG["operations"]["delivery_detail"]
     # 규격명 키워드(지슨) 먼저, 그다음 품명(경쟁사 포함)
+    cats = list(CFG["category_names"])
+    aggq = set()
+    for g in GROUPS:
+        cats += [k for k in g["keywords"] if k not in cats]
+        if g.get("aggregate"):
+            aggq |= set(g["keywords"])
+    cats.sort(key=lambda k: k in aggq)  # 건수 많은 품명은 맨 뒤에
     queries = [("prdctIdntNoNm", c) for c in CFG.get("item_keywords", [])] + \
-              [("prdctClsfcNoNm", c) for c in CFG["category_names"]]
+              [("prdctClsfcNoNm", c) for c in cats]
+    cap = CFG.get("max_rows_per_window", 4000)  # 한 달에 이보다 많으면 조회어가 너무 넓은 것
+    state.setdefault("too_broad", {})
+    qstats = state.setdefault("qstats", {})
     if not queries:
         sys.exit("config.json 에 조회 조건이 없습니다. 먼저 probe 를 실행하세요.")
     stats = {"raw": 0, "failed": 0, "ok": 0, "stopped": "", "misses": set(), "errors": []}
 
     def fetch(pname, pval, a, b):
-        page = 1
+        qkey, month = f"{pname}={pval}", a.isoformat()[:7]
+        agg = pname == "prdctClsfcNoNm" and pval in aggq
+        rpp = 900 if agg else rows_per_page
+        lim = CFG.get("max_rows_per_window_aggregate", 60000) if agg else cap
+        win, page = {}, 1
         while True:
             items, total = call(op, {"inqryDiv": 1, "inqryBgnDate": ymd(a), "inqryEndDate": ymd(b),
-                                     pname: pval, "pageNo": page, "numOfRows": rows_per_page})
+                                     pname: pval, "pageNo": page, "numOfRows": rpp})
+            if total > lim:
+                state["too_broad"][qkey] = total
+                raise RuntimeError(f"TOO_BROAD {total}")
+            if page == 1:
+                qs = qstats.setdefault(qkey, {"months": {}, "classes": {}})
+                qs["months"][month] = total
+                for it in items:
+                    c = str(pick(it, "category") or pick(it, "class_name") or "")
+                    qs["classes"][c] = qs["classes"].get(c, 0) + 1
             stats["raw"] += len(items)
             if items:
                 stats["misses"] |= set(field_report(items)["unmapped"])
             for it in items:
                 r = normalize(it)
                 k = (r["req_no"], r["seq"], r["contract_no"], r["item_name"])
-                if k not in rows or r["chg"] >= rows[k]["chg"]:
-                    rows[k] = r
-            if page * rows_per_page >= total or not items:
-                return
+                tgt = win if agg else rows
+                if k not in tgt or r["chg"] >= tgt[k]["chg"]:
+                    tgt[k] = r
+            if page * rpp >= total or not items:
+                break
             page += 1
+        if not agg:
+            return
+        # 그 달 자료를 통째로 다시 만든다: 상장사는 건별, 나머지는 업체·기관유형별 합산
+        for k in [k for k in rows if k[0] == "AGG" and k[1] == qkey and k[2] == month]:
+            del rows[k]
+        day = min(a.replace(day=15), b).isoformat()
+        for k, r in win.items():
+            enrich(r)
+            if r["listed"]:
+                rows[k] = r
+                continue
+            ak = ("AGG", qkey, month, r["maker"] + "|" + r["org_type"])
+            x = rows.get(ak)
+            if not x:
+                x = rows[ak] = {"agg": 1, "q": qkey, "date": day, "req_no": "", "seq": "", "chg": 0,
+                                "org": "(비상장 합산)", "org_type": r["org_type"], "vendor": r["maker"],
+                                "is_target": False, "category": r["category"], "item_name": "",
+                                "contract_no": "", "qty": 0.0, "amount": 0.0, "n": 0}
+            x["qty"] += r["qty"]; x["amount"] += r["amount"]; x["n"] += 1
 
     wins = month_windows(start0, end)
     todo = []
@@ -382,15 +511,18 @@ def collect():
             wkey = a.isoformat()[:7]
             if wkey in state["done"].get(qkey, []) and b < refresh_from:
                 continue
+            if qkey in state["too_broad"]:
+                continue
             todo.append((pname, pval, a, b, qkey, wkey))
 
     def save():
-        data = sorted((r for r in rows.values() if r["date"]),
+        data = sorted((enrich(r) for r in rows.values() if r["date"]),
                       key=lambda r: (r["date"], r["req_no"], r["seq"]))
         out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
-        total_w = len(wins) * len(queries)
-        done_w = sum(len(v) for v in state["done"].values())
+        live = [f"{n}={v}" for n, v in queries if f"{n}={v}" not in state["too_broad"]]
+        total_w = len(wins) * len(live)
+        done_w = sum(len(state["done"].get(q, [])) for q in live)
         meta = {
             "sample": False,
             "updated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="minutes"),
@@ -399,7 +531,14 @@ def collect():
             "target_rows": sum(1 for r in data if r["is_target"]),
             "earliest_date": data[0]["date"] if data else None,
             "company_names": CFG["company_names"],
-            "categories": CFG["category_names"],
+            "categories": cats,
+            "groups": [{"name": g["name"], "keywords": g["keywords"],
+                        "rows": sum(1 for r in data if r["group"] == g["name"])} for g in GROUPS],
+            "makers": len({r["maker"] for r in data}),
+            "too_broad": state["too_broad"],
+            "query_stats": {q: {"rows": sum(v["months"].values()), "months": len(v["months"]),
+                                "top_classes": sorted(v["classes"].items(), key=lambda x: -x[1])[:6]}
+                            for q, v in qstats.items()},
             "backfill_incomplete": done_w < total_w,
             "windows_done": done_w, "windows_total": total_w,
             "this_run": {"ok": stats["ok"], "failed": stats["failed"], "stopped": stats["stopped"],
@@ -420,12 +559,17 @@ def collect():
         if streak >= 12:
             stats["stopped"] = "연속 12회 실패 — API 응답 없음"
             break
+        if qkey in state["too_broad"]:
+            continue
         try:
             fetch(pname, pval, a, b)
         except RuntimeError as e:
             if str(e) == "CALL_BUDGET":
                 stats["stopped"] = "호출 한도"
                 break
+            if str(e).startswith("TOO_BROAD"):
+                stats["errors"].append(f"{qkey}: 한 달 {str(e).split()[1]}건 — 조회어가 너무 넓어 제외")
+                continue
             stats["failed"] += 1
             streak += 1
             stats["errors"].append(f"{qkey} {wkey}: {str(e)[:140]}")
@@ -458,7 +602,7 @@ FEEDS = [
     {"id": "spec_servc", "kind": "사전규격", "sub": "용역", "base": G2B + "/ao/HrcspSsstndrdInfoService",
      "op": "getPublicPrcureThngInfoServcPPSSrch", "kw": ["prdctClsfcNoNm", "bizNm", "prcureNm"], "dates": "dt"},
     {"id": "cntrct_thng", "kind": "계약", "sub": "물품", "base": G2B + "/ao/CntrctInfoService",
-     "op": "getCntrctInfoListThngPPSSrch", "kw": ["cntrctNm", "prdctClsfcNoNm"], "dates": "date"},
+     "op": "getCntrctInfoListThngPPSSrch", "kw": ["cntrctNm", "prdctClsfcNoNm"], "dates": "date", "span": 7},
     {"id": "award_thng", "kind": "낙찰", "sub": "물품", "base": G2B + "/as/ScsbidInfoService",
      "op": "getScsbidListSttusThngPPSSrch", "kw": ["bidNtceNm"], "dates": "dt"},
     {"id": "award_servc", "kind": "낙찰", "sub": "용역", "base": G2B + "/as/ScsbidInfoService",
@@ -526,7 +670,7 @@ def bnorm(feed, kw, item):
         "title": str(bpick(item, "title") or ""), "date": date,
         "org": org, "notice_org": str(bpick(item, "notice_org") or ""),
         "tier": edu_tier(org or str(bpick(item, "notice_org") or "")),
-        "amount": num(bpick(item, "amount")), "deadline": str(bpick(item, "deadline") or ""),
+        "amount": next((num(item.get(n)) for n in BF["amount"] if num(item.get(n)) > 0), 0.0), "deadline": str(bpick(item, "deadline") or ""),
         "method": str(bpick(item, "method") or ""), "status": str(bpick(item, "status") or ""),
         "vendor": vendor, "is_target": any(c in vendor for c in CFG["company_names"]),
         "url": str(bpick(item, "url") or ""),
@@ -554,17 +698,23 @@ def bids(max_minutes=20, months=6):
     state.setdefault("keyname", {})
 
     def bcall(feed, params):
-        kn = state["keyname"].get(feed["id"], "serviceKey")
-        try:
-            return call(feed.get("use_op", feed["op"]), params, base=feed["base"], keyname=kn)
-        except RuntimeError as e:
-            if "403" not in str(e) or kn == "ServiceKey":
-                raise
-            r = call(feed.get("use_op", feed["op"]), params, base=feed["base"], keyname="ServiceKey")
-            state["keyname"][feed["id"]] = "ServiceKey"
-            return r
+        op = feed["op"]
+        saved = state["keyname"].get(feed["id"])
+        combos = [tuple(saved)] if saved else [("http", "serviceKey"), ("https", "serviceKey"),
+                                               ("http", "ServiceKey"), ("https", "ServiceKey")]
+        err = None
+        for sch, kn in combos:
+            try:
+                r = call(op, params, base=feed["base"], keyname=kn, scheme=sch)
+                state["keyname"][feed["id"]] = [sch, kn]
+                return r
+            except RuntimeError as e:
+                err = e
+                if "403" not in str(e):
+                    raise
+        raise err
 
-    VARIANTS = {"dt": ["dt"], "date": ["date", "dt", "date2", "both"], "ym": ["ym", "ymdt", "dt"]}
+    VARIANTS = {"dt": ["dt"], "date": ["date"], "ym": ["ym", "ymdt", "dt"]}
     state.setdefault("variant", {})
 
     def dparams(feed, a, b, v=None):
@@ -584,13 +734,19 @@ def bids(max_minutes=20, months=6):
         return {"orderBgnYm": a.strftime("%Y%m"), "orderEndYm": b.strftime("%Y%m"), **dtp}
 
     def fetch(feed, kwp, kw, a, b):
-        page, got = 1, []
-        while True:
-            items, total = bcall(feed, {**dparams(feed, a, b), kwp: kw, "pageNo": page, "numOfRows": 100})
-            got += items
-            if page * 100 >= total or not items or page >= 5:
-                return got, total
-            page += 1
+        got, total_all = [], 0
+        span = feed.get("span")
+        parts = list(windows(a, b, span)) if span else [(a, b)]
+        for pa, pb in parts:
+            page = 1
+            while True:
+                items, total = bcall(feed, {**dparams(feed, pa, pb), kwp: kw, "pageNo": page, "numOfRows": 100})
+                got += items
+                if page * 100 >= total or not items or page >= 5:
+                    total_all += total
+                    break
+                page += 1
+        return got, total_all
 
     for feed in FEEDS:
         fi = info["feeds"].setdefault(feed["id"], {"ok": 0, "failed": 0, "rows": 0, "kw_param": None, "keys": []})
@@ -602,23 +758,8 @@ def bids(max_minutes=20, months=6):
         # 조회 조건 후보 시험: 키워드를 넣었을 때 결과 수가 넣지 않았을 때보다 줄어야 유효
         if not kwp:
             a, b = wins[1] if len(wins) > 1 else wins[0]  # 지난달(자료 지연 영향 없음)
-            if feed["id"] == "cntrct_thng" and not state.get("cntrct_diag_done"):
-                diag = {}
-                for opn in ("getCntrctInfoListThngPPSSrch", "getCntrctInfoListThng"):
-                    for span in (1, 7):
-                        for v in ("date", "dt", "date2"):
-                            aa = b - dt.timedelta(days=span - 1)
-                            key = f"{opn}|{v}|{span}d"
-                            try:
-                                its, t = call(opn, {**dparams(feed, aa, b, v), "pageNo": 1, "numOfRows": 1}, base=feed["base"])
-                                diag[key] = t
-                                if t > 0 and "sample" not in diag:
-                                    diag["sample"] = its[0] if its else None
-                                    diag["sample_from"] = key
-                            except RuntimeError as e:
-                                diag[key] = str(e)[:90]
-                fi["diag"] = diag
-                state["cntrct_diag_done"] = 1
+            if feed.get("span"):
+                a = b - dt.timedelta(days=feed["span"] - 1)
             try:
                 base_total, tried = 0, {}
                 for v in VARIANTS[feed["dates"]]:
