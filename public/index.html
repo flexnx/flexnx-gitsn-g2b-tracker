@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>지슨 공공조달 트래커</title>
+<title>공공조달 보안 트래커</title>
 <style>
 :root{color-scheme:light;--bg:#f4f3f0;--surface:#fcfcfb;--line:#e4e2dc;--text:#0b0b0b;--text2:#52514e;--muted:#85837c;
 --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--good:#0b7a3b;--bad:#b3261e;--warnbg:#fff4d6;--warnline:#e2b93b}
@@ -47,32 +47,41 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--text2);font-size:13px
 .hbar{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:8px;align-items:center;margin:7px 0;font-size:13px}
 .hbar .track{height:14px}.hbar .fill{height:14px;border-radius:0 4px 4px 0;background:var(--s1);min-width:2px}
 .hbar .v{font-variant-numeric:tabular-nums;color:var(--text2)}
+tr.pick{cursor:pointer}tr.pick:hover td{background:color-mix(in srgb,var(--s1) 8%,transparent)}tr.on td{background:color-mix(in srgb,var(--s1) 14%,transparent)}
+.tag{display:inline-block;font-size:11px;color:var(--text2);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px}
 .empty{color:var(--muted);padding:24px 0;text-align:center}
 footer{color:var(--muted);font-size:12px;margin-top:22px}
 </style>
 </head>
 <body>
 <main>
-  <h1>지슨 공공조달 트래커</h1>
+  <h1>공공조달 보안 트래커</h1>
   <div class="sub" id="stamp">불러오는 중…</div>
   <div id="banners"></div>
   <div class="filters">
     <label for="fam">제품군</label>
     <select id="fam"><option value="">전체</option></select>
+    <label for="co">업체</label>
+    <select id="co"><option value="">전체</option></select>
     <label for="otype">수요기관 유형</label>
     <select id="otype"><option value="">전체</option></select>
   </div>
   <section class="grid kpis" id="kpis"></section>
+  <section class="card" style="margin-top:14px">
+    <h2>업체별 수주 현황</h2>
+    <div class="sub" id="ranksub"></div>
+    <div class="scroll" id="rank" style="margin-top:8px"></div>
+  </section>
   <section class="grid two" style="margin-top:14px">
     <div class="card">
-      <h2>월별 납품요구액 (지슨, 최근 24개월)</h2>
+      <h2>월별 납품요구액 (<span class="who"></span>, 최근 24개월)</h2>
       <div class="sub">수요기관 유형별, 억 원</div>
       <div class="legend" id="lg1"></div>
       <div id="c1"></div>
       <details><summary>표로 보기</summary><div class="scroll" id="t1"></div></details>
     </div>
     <div class="card">
-      <h2>연간 누적 납품요구액 (지슨)</h2>
+      <h2>연간 누적 납품요구액 (<span class="who"></span>)</h2>
       <div class="sub">1월 1일부터 누적, 억 원</div>
       <div class="legend" id="lg2"></div>
       <div id="c2"></div>
@@ -80,14 +89,15 @@ footer{color:var(--muted);font-size:12px;margin-top:22px}
   </section>
   <section class="grid two" style="margin-top:14px">
     <div class="card">
-      <h2>최근 납품요구 (지슨)</h2>
+      <h2>최근 납품요구 (<span class="who"></span>)</h2>
+      <div class="sub">물리보안은 상장사 건만 건별로 표시</div>
       <div class="scroll" id="recent"></div>
     </div>
     <div class="card">
-      <h2>업체별 납품요구액 (최근 12개월)</h2>
-      <div class="sub">같은 세부품명으로 수집된 전체 업체, 억 원</div>
+      <h2>품명별 납품요구액 (<span class="who"></span>, 최근 12개월)</h2>
+      <div class="sub">억 원</div>
       <div id="share"></div>
-      <h2 style="margin-top:18px">상위 수요기관 (지슨, 최근 12개월)</h2>
+      <h2 style="margin-top:18px">상위 수요기관 (<span class="who"></span>, 최근 12개월)</h2>
       <div id="toporg"></div>
     </div>
   </section>
@@ -102,7 +112,7 @@ footer{color:var(--muted);font-size:12px;margin-top:22px}
     <div class="legend" id="bidcount"></div>
     <div class="scroll" id="bidtable"></div>
   </section>
-  <footer>출처: 조달청 나라장터쇼핑몰 납품요구 상세(공공데이터포털 오픈API). 납품요구 접수일 기준이며 매출 인식 시점과 다릅니다. 민간(B2B)·수출·쇼핑몰 외 계약은 포함되지 않습니다.</footer>
+  <footer>출처: 조달청 나라장터쇼핑몰 납품요구 상세(공공데이터포털 오픈API). 납품요구 접수일 기준이며 매출 인식 시점과 다릅니다. 업체는 규격명에 적힌 제조사 기준이고, 총판·협력사가 계약한 물량도 제조사로 묶습니다. 쇼핑몰을 거치지 않는 입찰·수의계약, 민간·수출 매출은 포함되지 않습니다.</footer>
 </main>
 <div id="tip"></div>
 <script>
@@ -128,22 +138,33 @@ Promise.all([fetch("data/deliveries.json").then(r=>r.json()),fetch("data/meta.js
 .then(([d,m])=>{ALL=d;META=m;init()}).catch(e=>{$("stamp").textContent="데이터를 불러오지 못했습니다: "+e.message});
 
 function init(){
-  $("stamp").textContent=`데이터 기준일 ${META.data_through} · 갱신 ${String(META.updated_at).replace("T"," ").slice(0,16)} · 지슨 ${META.target_rows.toLocaleString()}건 / 전체 ${META.rows.toLocaleString()}건`;
+  ALL.forEach(r=>{r.maker=r.maker||String(r.vendor||"").replace(/\(주\)|주식회사/g,"").trim();r.group=r.group||r.family||"기타"});
+  $("stamp").textContent=`데이터 기준일 ${META.data_through} · 갱신 ${String(META.updated_at).replace("T"," ").slice(0,16)} · 업체 ${new Set(ALL.map(r=>r.maker)).size.toLocaleString()}곳 · ${META.rows.toLocaleString()}건`;
   const b=[];
   if(META.sample)b.push("<b>샘플 데이터입니다.</b> 화면 확인용으로 만든 가짜 수치이며 실제 지슨 실적이 아닙니다. 인증키를 등록하고 수집기를 돌리면 실제 데이터로 바뀝니다.");
-  if(META.backfill_incomplete)b.push("과거 데이터 백필이 아직 끝나지 않았습니다(일일 호출 한도). 며칠에 걸쳐 자동으로 채워집니다.");
+  if(META.backfill_incomplete)b.push(`과거 데이터를 아직 채우는 중입니다(${META.windows_done}/${META.windows_total}). 하루 호출 한도 때문에 며칠에 걸쳐 자동으로 채워지며, 그동안 전년 대비 수치는 실제보다 높게 보일 수 있습니다.`);
+  const tb=Object.keys(META.too_broad||{});if(tb.length)b.push("조회어가 너무 넓어 제외된 품명: "+tb.map(k=>esc(k.split("=")[1])).join(", "));
   if((META.unmapped_fields||[]).some(f=>["date","org","vendor","qty","unit_price"].includes(f)))b.push("핵심 응답 필드를 찾지 못했습니다: "+META.unmapped_fields.join(", ")+". data/probe.json 을 보고 collect.py 의 FIELDS 를 고쳐야 합니다.");
   $("banners").innerHTML=b.map(t=>`<div class="banner">${t}</div>`).join("");
-  const fams=[...new Set(ALL.filter(r=>r.is_target).map(r=>r.family))].sort();
+  const fams=[...new Set(ALL.map(r=>r.group))].sort();
   $("fam").insertAdjacentHTML("beforeend",fams.map(f=>`<option>${esc(f)}</option>`).join(""));
   $("otype").insertAdjacentHTML("beforeend",TYPES.map(f=>`<option>${f}</option>`).join(""));
-  $("fam").onchange=$("otype").onchange=render;render();
+  $("fam").onchange=()=>{fillCo();render()};$("co").onchange=$("otype").onchange=render;
+  const q=new URLSearchParams(location.search).get("co");fillCo(q);render();
+}
+function fillCo(want){
+  const fam=$("fam").value,cur=want??$("co").value,m={},L={};
+  ALL.forEach(r=>{if(!fam||r.group===fam){m[r.maker]=(m[r.maker]||0)+r.amount;if(r.listed)L[r.maker]=1}});
+  const names=Object.keys(m).sort((a,b)=>m[b]-m[a]);
+  $("co").innerHTML='<option value="">전체</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}${L[n]?" (상장)":""}</option>`).join("");
+  $("co").value=names.includes(cur)?cur:"";
 }
 
 function render(){
-  const fam=$("fam").value,ot=$("otype").value;
-  const base=ALL.filter(r=>(!fam||r.family===fam)&&(!ot||r.org_type===ot));
-  const mine=base.filter(r=>r.is_target);
+  const fam=$("fam").value,ot=$("otype").value,co=$("co").value;
+  const base=ALL.filter(r=>(!fam||r.group===fam)&&(!ot||r.org_type===ot));
+  const mine=co?base.filter(r=>r.maker===co):base;
+  document.querySelectorAll(".who").forEach(e=>e.textContent=co||(fam?fam+" 전체":"전체 업체"));
   const end=new Date(META.data_through+"T00:00:00");
   const Y=end.getFullYear(),md=META.data_through.slice(5);
   const ytd=mine.filter(r=>r.date.slice(0,4)==Y);
@@ -152,9 +173,9 @@ function render(){
   const iso=d=>d.toISOString().slice(0,10);const loc=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4);
   const s90=iso(loc(d90)),s180=iso(loc(d180));
   const r90=mine.filter(r=>r.date>=s90),p90=mine.filter(r=>r.date>=s180&&r.date<s90);
-  const first={};mine.forEach(r=>{if(!first[r.org]||r.date<first[r.org])first[r.org]=r.date});
+  const first={};mine.forEach(r=>{if(r.agg)return;if(!first[r.org]||r.date<first[r.org])first[r.org]=r.date});
   const newOrgs=Object.values(first).filter(d=>d.slice(0,4)==Y).length;
-  const allOrgs=new Set(ytd.map(r=>r.org)).size;
+  const allOrgs=new Set(ytd.filter(r=>!r.agg).map(r=>r.org)).size;
   const edu=sum(ytd.filter(r=>r.org_type==="교육기관")),tot=sum(ytd);
   const pEdu=sum(pytd.filter(r=>r.org_type==="교육기관")),pTot=sum(pytd);
   const delta=(a,b)=>b>0?`<span class="${a>=b?"up":"down"}">${a>=b?"▲":"▼"} ${Math.abs((a/b-1)*100).toFixed(0)}%</span>`:"<span>비교 없음</span>";
@@ -164,7 +185,25 @@ function render(){
     ["교육기관 비중 (올해)",tot?(edu/tot*100).toFixed(0)+"%":"–",`${won(edu)} · 전년 동기 ${pTot?(pEdu/pTot*100).toFixed(0)+"%":"–"}`],
     ["신규 수요기관 (올해)",newOrgs+"곳",`올해 주문 기관 ${allOrgs}곳 중`],
   ].map(k=>`<div class="card kpi"><div class="label">${k[0]}</div><div class="val">${k[1]}</div><div class="note">${k[2]}</div></div>`).join("");
-  monthly(mine,end);cumulative(mine,Y,end);recent(mine);share(base,end);toporg(mine,end);
+  monthly(mine,end);cumulative(mine,Y,end);recent(mine,co);share(mine,end);toporg(mine,end);
+  rank(base,{Y,md,s90,s180,co});
+}
+function rank(rows,o){
+  const m={};
+  rows.forEach(r=>{const x=m[r.maker]||(m[r.maker]={n:r.maker,ytd:0,py:0,r90:0,p90:0,cnt:0,all:0,listed:false,cat:{}});
+    const y=r.date.slice(0,4);x.all+=r.amount;if(r.listed)x.listed=true;
+    if(y==o.Y){x.ytd+=r.amount;x.cnt+=r.n||1;x.cat[r.category]=(x.cat[r.category]||0)+r.amount}
+    if(y==o.Y-1&&r.date.slice(5)<=o.md)x.py+=r.amount;
+    if(r.date>=o.s90)x.r90+=r.amount;else if(r.date>=o.s180)x.p90+=r.amount});
+  const list=Object.values(m).sort((a,b)=>b.ytd-a.ytd||b.all-a.all);
+  const show=list.filter((x,i)=>i<40||x.listed||x.n===o.co);
+  const tot=sum(list,x=>x.ytd);
+  const chg=(a,b)=>b>0?`<span class="${a>=b?"up":"down"}">${a>=b?"+":"−"}${Math.abs((a/b-1)*100).toFixed(0)}%</span>`:(a>0?"신규":"–");
+  $("ranksub").textContent=`제조사 기준 · ${o.Y}년 누적 순 · ${list.length.toLocaleString()}곳 중 ${show.length}곳 표시(상위 40곳과 상장사) · 행을 누르면 아래 차트가 그 업체로 바뀝니다`;
+  $("rank").innerHTML=list.length?`<table><tr><th class="n">#</th><th>업체</th><th class="n">${o.Y}년 누적</th><th class="n">점유율</th><th class="n">전년 동기</th><th class="n">증감</th><th class="n">최근 90일</th><th class="n">직전 90일 대비</th><th class="n">건수</th><th>주력 품명</th></tr>`+
+    show.map(x=>{const top=Object.entries(x.cat).sort((a,b)=>b[1]-a[1])[0];
+      return `<tr class="pick${x.n===o.co?" on":""}" data-n="${esc(x.n)}"><td class="n">${list.indexOf(x)+1}</td><td>${esc(x.n)}${x.listed?'<span class="tag">상장</span>':""}</td><td class="n">${x.ytd?won(x.ytd):"–"}</td><td class="n">${tot&&x.ytd?(x.ytd/tot*100).toFixed(1)+"%":"–"}</td><td class="n">${x.py?won(x.py):"–"}</td><td class="n">${chg(x.ytd,x.py)}</td><td class="n">${x.r90?won(x.r90):"–"}</td><td class="n">${chg(x.r90,x.p90)}</td><td class="n">${x.cnt.toLocaleString()}</td><td>${esc(top?top[0]:"")}</td></tr>`}).join("")+"</table>":'<div class="empty">해당 조건의 데이터가 없습니다.</div>';
+  $("rank").querySelectorAll("tr.pick").forEach(tr=>tr.onclick=()=>{$("co").value=$("co").value===tr.dataset.n?"":tr.dataset.n;render()});
 }
 
 function monthly(rows,end){
@@ -213,17 +252,17 @@ function cumulative(rows,Y,end){
   hit.onmouseleave=()=>{hideTip();xh.style.display="none"};
 }
 
-function recent(rows){
-  const r=rows.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,25);
-  $("recent").innerHTML=r.length?`<table><tr><th>접수일</th><th>수요기관</th><th>유형</th><th>품목</th><th class="n">수량</th><th class="n">금액</th></tr>`+r.map(x=>`<tr><td>${x.date}</td><td>${esc(x.org)}</td><td>${x.org_type}</td><td>${esc(x.item_name||x.category)}</td><td class="n">${x.qty.toLocaleString()}</td><td class="n">${won(x.amount)}</td></tr>`).join("")+"</table>":'<div class="empty">데이터가 없습니다.</div>';
+function recent(rows,co){
+  const r=rows.filter(x=>!x.agg).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,25);
+  $("recent").innerHTML=r.length?`<table><tr><th>접수일</th>${co?"":"<th>업체</th>"}<th>수요기관</th><th>유형</th><th>품목</th><th class="n">수량</th><th class="n">금액</th></tr>`+r.map(x=>`<tr><td>${x.date}</td>${co?"":`<td>${esc(x.maker)}</td>`}<td>${esc(x.org)}</td><td>${x.org_type}</td><td>${esc(x.item_name||x.category)}</td><td class="n">${x.qty.toLocaleString()}</td><td class="n">${won(x.amount)}</td></tr>`).join("")+"</table>":'<div class="empty">데이터가 없습니다.</div>';
 }
 function last12(end){const d=new Date(end);d.setFullYear(d.getFullYear()-1);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
 function bars(el,pairs){const tot=sum(pairs,p=>p[1]),max=Math.max(...pairs.map(p=>p[1]),1);
   $(el).innerHTML=pairs.length?pairs.map(p=>`<div class="hbar" title="${esc(p[0])}: ${won(p[1])} (${(p[1]/tot*100).toFixed(1)}%)"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p[0])}</div><div class="track"><div class="fill" style="width:${p[1]/max*100}%"></div></div><div class="v">${f1(eok(p[1]))} · ${(p[1]/tot*100).toFixed(0)}%</div></div>`).join(""):'<div class="empty">데이터가 없습니다.</div>'}
 function group(rows,key){const m={};rows.forEach(r=>m[r[key]]=(m[r[key]]||0)+r.amount);return Object.entries(m).sort((a,b)=>b[1]-a[1])}
-function share(rows,end){const s=last12(end);let g=group(rows.filter(r=>r.date>s),"vendor");
-  if(g.length>7){const rest=g.slice(7);g=g.slice(0,7).concat([["기타 "+rest.length+"곳",sum(rest,p=>p[1])]])}bars("share",g)}
-function toporg(rows,end){const s=last12(end);bars("toporg",group(rows.filter(r=>r.date>s),"org").slice(0,8))}
+function share(rows,end){const s=last12(end);let g=group(rows.filter(r=>r.date>s),"category");
+  if(g.length>7){const rest=g.slice(7);g=g.slice(0,7).concat([["기타 "+rest.length+"개",sum(rest,p=>p[1])]])}bars("share",g)}
+function toporg(rows,end){const s=last12(end);bars("toporg",group(rows.filter(r=>r.date>s&&!r.agg),"org").slice(0,8))}
 
 let BIDS=[],BMETA={};
 Promise.all([fetch("data/bids.json").then(r=>r.ok?r.json():[]),fetch("data/bids_meta.json").then(r=>r.ok?r.json():{})])
