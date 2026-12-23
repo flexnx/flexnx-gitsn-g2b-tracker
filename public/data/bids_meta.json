@@ -9,10 +9,13 @@
   },
   "bid_servc": {
    "ok": 0,
-   "failed": 1,
+   "failed": 0,
    "rows": 0,
    "kw_param": null,
-   "keys": []
+   "keys": [],
+   "variant_totals": {
+    "dt": "getBidPblancListInfoServcPPSSrch: 실패 RemoteDisconnected: Remote end closed conne"
+   }
   },
   "spec_thng": {
    "ok": 18,
@@ -71,16 +74,16 @@
    }
   },
   "spec_servc": {
-   "ok": 17,
-   "failed": 1,
+   "ok": 18,
+   "failed": 0,
    "rows": 0,
    "kw_param": "prdctClsfcNoNm",
    "keys": []
   },
   "cntrct_thng": {
-   "ok": 63,
+   "ok": 18,
    "failed": 0,
-   "rows": 101,
+   "rows": 45,
    "kw_param": "cntrctNm",
    "keys": [
     "baseDtls",
@@ -123,10 +126,6 @@
     "totCntrctAmt",
     "untyCntrctNo"
    ],
-   "variant_totals": {
-    "date": 9388
-   },
-   "base_total": 9388,
    "first": {
     "untyCntrctNo": "R26TE20468955",
     "bsnsDivNm": "물품",
@@ -314,15 +313,14 @@
  },
  "errors": [
   "bid_thng 시험: getBidPblancListInfoThngPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden | { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"SERVICE_KEY_IS_NOT_REGIST",
-  "bid_servc 시험: getBidPblancListInfoServcPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden | { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"SERVICE_KEY_IS_NOT_REGIS",
-  "spec_servc|전파탐지|2026-12: getPublicPrcureThngInfoServcPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
+  "bid_servc: 날짜 조건으로 조회되는 자료가 없음 {'dt': 'getBidPblancListInfoServcPPSSrch: 실패 RemoteDisconnected: Remote end closed conne'}",
   "award_thng 시험: getScsbidListSttusThngPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden | { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTER",
   "award_servc 시험: getScsbidListSttusServcPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden | { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTE"
  ],
  "stopped": "",
- "rows": 109,
- "api_calls": 351,
- "minutes": 5.7,
+ "rows": 112,
+ "api_calls": 151,
+ "minutes": 6.1,
  "keywords": [
   "불법촬영",
   "불법카메라",
@@ -334,5 +332,5 @@
   "부정행위",
   "백도어"
  ],
- "updated_at": "2026-12-22T13:06+09:00"
+ "updated_at": "2026-12-23T12:07+09:00"
 }

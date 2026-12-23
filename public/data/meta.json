@@ -1,8 +1,8 @@
 {
   "sample": false,
-  "updated_at": "2026-12-22T13:01+09:00",
-  "data_through": "2026-12-21",
-  "rows": 36953,
+  "updated_at": "2026-12-23T12:01+09:00",
+  "data_through": "2026-12-22",
+  "rows": 60225,
   "target_rows": 141,
   "earliest_date": "2023-01-25",
   "company_names": [
@@ -47,7 +47,7 @@
         "인증서버소프트웨어",
         "접근제어"
       ],
-      "rows": 21194
+      "rows": 33863
     },
     {
       "name": "네트워크 보안 장비",
@@ -59,7 +59,7 @@
         "네트워크보안",
         "통합위협"
       ],
-      "rows": 4742
+      "rows": 7878
     },
     {
       "name": "물리보안(CCTV·출입통제)",
@@ -71,10 +71,10 @@
         "지문인식",
         "얼굴인식"
       ],
-      "rows": 10825
+      "rows": 18285
     }
   ],
-  "makers": 747,
+  "makers": 797,
   "too_broad": {},
   "query_stats": {
     "prdctIdntNoNm=지슨": {
@@ -83,17 +83,17 @@
       "top_classes": [
         [
           "도청방지기",
-          7
+          14
         ]
       ]
     },
     "prdctClsfcNoNm=도청방지기": {
-      "rows": 6,
-      "months": 2,
+      "rows": 7,
+      "months": 3,
       "top_classes": [
         [
           "도청방지기",
-          6
+          13
         ]
       ]
     },
@@ -103,99 +103,99 @@
       "top_classes": [
         [
           "불법촬영카메라탐지기",
-          44
+          88
         ]
       ]
     },
     "prdctClsfcNoNm=보안소프트웨어": {
       "rows": 0,
-      "months": 20,
+      "months": 33,
       "top_classes": []
     },
     "prdctClsfcNoNm=바이러스보호소프트웨어": {
-      "rows": 21177,
-      "months": 19,
+      "rows": 35639,
+      "months": 33,
       "top_classes": [
         [
           "보안소프트웨어",
-          5700
+          11100
         ]
       ]
     },
     "prdctClsfcNoNm=암호화소프트웨어": {
       "rows": 0,
-      "months": 18,
+      "months": 32,
       "top_classes": []
     },
     "prdctClsfcNoNm=인증서버소프트웨어": {
-      "rows": 721,
-      "months": 20,
+      "rows": 1125,
+      "months": 32,
       "top_classes": [
         [
           "인증서버소프트웨어",
-          721
+          1279
         ]
       ]
     },
     "prdctClsfcNoNm=접근제어": {
       "rows": 0,
-      "months": 19,
+      "months": 32,
       "top_classes": []
     },
     "prdctClsfcNoNm=방화벽": {
-      "rows": 4927,
-      "months": 20,
+      "rows": 8135,
+      "months": 32,
       "top_classes": [
         [
           "방화벽장치",
-          4810
+          8953
         ]
       ]
     },
     "prdctClsfcNoNm=침입방지": {
       "rows": 0,
-      "months": 20,
+      "months": 31,
       "top_classes": []
     },
     "prdctClsfcNoNm=침입탐지": {
       "rows": 0,
-      "months": 20,
+      "months": 32,
       "top_classes": []
     },
     "prdctClsfcNoNm=가상사설망": {
       "rows": 0,
-      "months": 19,
+      "months": 32,
       "top_classes": []
     },
     "prdctClsfcNoNm=네트워크보안": {
       "rows": 0,
-      "months": 20,
+      "months": 32,
       "top_classes": []
     },
     "prdctClsfcNoNm=통합위협": {
       "rows": 0,
-      "months": 20,
+      "months": 32,
       "top_classes": []
     },
     "prdctClsfcNoNm=보안용카메라": {
-      "rows": 12236,
-      "months": 20,
+      "rows": 21189,
+      "months": 32,
       "top_classes": [
         [
           "보안용카메라",
-          12166
+          22547
         ],
         [
           "정보통신공사",
-          24
+          26
+        ],
+        [
+          "난연전력케이블",
+          7
         ],
         [
           "UTP케이블",
           7
-        ],
-        [
-          "난연전력케이블",
-          6
         ],
         [
           "토공사",
@@ -203,85 +203,80 @@
         ],
         [
           "안내판",
-          5
+          6
         ]
       ]
     },
     "prdctClsfcNoNm=영상감시장치": {
-      "rows": 24476,
-      "months": 18,
+      "rows": 42686,
+      "months": 31,
       "top_classes": [
         [
           "영상감시장치",
-          15997
+          30848
         ]
       ]
     },
     "prdctClsfcNoNm=디지털비디오레코더": {
-      "rows": 4148,
-      "months": 20,
+      "rows": 7399,
+      "months": 31,
       "top_classes": [
         [
           "디지털비디오레코더",
-          4147
+          7966
         ],
         [
           "하드디스크드라이브",
-          1
+          2
         ]
       ]
     },
     "prdctClsfcNoNm=출입통제시스템": {
-      "rows": 3097,
-      "months": 18,
+      "rows": 5573,
+      "months": 32,
       "top_classes": [
         [
           "출입통제시스템",
-          3097
+          6140
         ]
       ]
     },
     "prdctClsfcNoNm=지문인식": {
       "rows": 0,
-      "months": 18,
+      "months": 31,
       "top_classes": []
     },
     "prdctClsfcNoNm=얼굴인식": {
       "rows": 0,
-      "months": 18,
+      "months": 32,
       "top_classes": []
     }
   },
   "backfill_incomplete": true,
-  "windows_done": 467,
+  "windows_done": 683,
   "windows_total": 960,
   "this_run": {
-    "ok": 331,
-    "failed": 18,
+    "ok": 270,
+    "failed": 13,
     "stopped": "시간 한도 40분",
-    "minutes": 40.9,
-    "avg_ok_sec": 3.2
+    "minutes": 40.1,
+    "avg_ok_sec": 4.6
   },
   "errors": [
-    "prdctClsfcNoNm=도청방지기 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=바이러스보호소프트웨어 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=지문인식 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (61s)",
-    "prdctClsfcNoNm=지문인식 2026-08: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=출입통제시스템 2026-05: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=얼굴인식 2026-04: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=방화벽 2026-03: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=출입통제시스템 2026-03: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (61s)",
-    "prdctClsfcNoNm=바이러스보호소프트웨어 2026-02: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=접근제어 2026-01: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=암호화소프트웨어 2025-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=영상감시장치 2025-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (61s)",
-    "prdctClsfcNoNm=영상감시장치 2025-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=암호화소프트웨어 2025-09: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=가상사설망 2025-09: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=바이러스보호소프트웨어 2025-07: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=영상감시장치 2025-05: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=얼굴인식 2025-05: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)"
+    "prdctClsfcNoNm=바이러스보호소프트웨어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=바이러스보호소프트웨어 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=얼굴인식 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=접근제어 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=지문인식 2025-04: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=바이러스보호소프트웨어 2025-03: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=바이러스보호소프트웨어 2025-01: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=바이러스보호소프트웨어 2024-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=침입방지 2024-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=디지털비디오레코더 2024-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=암호화소프트웨어 2024-09: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=영상감시장치 2024-07: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=인증서버소프트웨어 2024-05: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)"
   ],
   "unmapped_fields": [],
-  "api_calls": 431
+  "api_calls": 355
 }
