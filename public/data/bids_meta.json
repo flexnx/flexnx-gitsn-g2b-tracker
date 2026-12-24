@@ -83,7 +83,7 @@
   "cntrct_thng": {
    "ok": 18,
    "failed": 0,
-   "rows": 45,
+   "rows": 47,
    "kw_param": "cntrctNm",
    "keys": [
     "baseDtls",
@@ -177,10 +177,13 @@
   },
   "award_servc": {
    "ok": 0,
-   "failed": 1,
+   "failed": 0,
    "rows": 0,
    "kw_param": null,
-   "keys": []
+   "keys": [],
+   "variant_totals": {
+    "dt": "getScsbidListSttusServcPPSSrch: 실패 RemoteDisconnected: Remote end closed connect"
+   }
   },
   "plan_thng": {
    "ok": 18,
@@ -315,12 +318,12 @@
   "bid_thng 시험: getBidPblancListInfoThngPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden | { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"SERVICE_KEY_IS_NOT_REGIST",
   "bid_servc: 날짜 조건으로 조회되는 자료가 없음 {'dt': 'getBidPblancListInfoServcPPSSrch: 실패 RemoteDisconnected: Remote end closed conne'}",
   "award_thng 시험: getScsbidListSttusThngPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden | { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTER",
-  "award_servc 시험: getScsbidListSttusServcPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden | { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTE"
+  "award_servc: 날짜 조건으로 조회되는 자료가 없음 {'dt': 'getScsbidListSttusServcPPSSrch: 실패 RemoteDisconnected: Remote end closed connect'}"
  ],
  "stopped": "",
- "rows": 112,
+ "rows": 114,
  "api_calls": 151,
- "minutes": 6.1,
+ "minutes": 1.9,
  "keywords": [
   "불법촬영",
   "불법카메라",
@@ -332,5 +335,5 @@
   "부정행위",
   "백도어"
  ],
- "updated_at": "2026-12-23T12:07+09:00"
+ "updated_at": "2026-12-24T12:21+09:00"
 }
