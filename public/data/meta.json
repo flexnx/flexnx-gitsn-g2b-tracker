@@ -1,7 +1,7 @@
 {
   "sample": false,
-  "updated_at": "2026-12-25T11:49+09:00",
-  "data_through": "2026-12-24",
+  "updated_at": "2026-12-26T11:33+09:00",
+  "data_through": "2026-12-25",
   "rows": 88860,
   "target_rows": 141,
   "earliest_date": "2023-01-02",
@@ -260,19 +260,26 @@
   "windows_done": 957,
   "windows_total": 960,
   "this_run": {
-    "ok": 115,
-    "failed": 5,
-    "stopped": "",
-    "minutes": 13.9,
-    "avg_ok_sec": 3.3
+    "ok": 0,
+    "failed": 12,
+    "stopped": "연속 12회 실패 — API 응답 없음",
+    "minutes": 12.4,
+    "avg_ok_sec": 0.0
   },
   "errors": [
+    "prdctIdntNoNm=지슨 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=도청방지기 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=불법촬영카메라탐지기 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=보안소프트웨어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=바이러스보호소프트웨어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=암호화소프트웨어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=인증서버소프트웨어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=접근제어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
     "prdctClsfcNoNm=방화벽 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=디지털비디오레코더 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=접근제어 2023-02: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=영상감시장치 2023-02: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=얼굴인식 2023-02: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)"
+    "prdctClsfcNoNm=침입방지 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=침입탐지 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=가상사설망 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)"
   ],
   "unmapped_fields": [],
-  "api_calls": 156
+  "api_calls": 12
 }
