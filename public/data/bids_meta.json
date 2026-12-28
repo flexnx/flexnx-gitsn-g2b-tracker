@@ -81,9 +81,9 @@
    "keys": []
   },
   "cntrct_thng": {
-   "ok": 18,
-   "failed": 0,
-   "rows": 47,
+   "ok": 17,
+   "failed": 1,
+   "rows": 35,
    "kw_param": "cntrctNm",
    "keys": [
     "baseDtls",
@@ -127,53 +127,56 @@
     "untyCntrctNo"
    ],
    "first": {
-    "untyCntrctNo": "R26TE20468955",
+    "untyCntrctNo": "R26TE20717614",
     "bsnsDivNm": "물품",
-    "dcsnCntrctNo": "R26TA0249253100",
-    "cntrctRefNo": "R26TA0249253100",
-    "cntrctNm": "구좌읍 세화리 로컬커뮤니티호텔 조성사업 관급자재(불법촬영카메라탐지기)",
+    "dcsnCntrctNo": "R26TA0251293000",
+    "cntrctRefNo": "R26TA0251293000",
+    "cntrctNm": "도청탐지 관제시스템용 서버 구매",
     "cmmnCntrctYn": "N",
     "lngtrmCtnuDivNm": "신규",
-    "cntrctCnclsDate": "2026-12-01",
+    "cntrctCnclsDate": "2026-12-09",
     "cntrctPrd": "",
-    "baseLawNm": "지방계약법 (제25조제1항5호나목)",
+    "baseLawNm": "국가계약법 (제26조제1항5호가2목)",
     "totCntrctAmt": "0",
-    "thtmCntrctAmt": "2178000",
+    "thtmCntrctAmt": "12500000",
     "grntymnyRate": "10",
     "cntrctInfoUrl": "http://www.g2b.go.kr",
     "payDivNm": "직불",
     "reqNo": "",
     "ntceNo": "",
-    "cntrctInsttCd": "6510000",
-    "cntrctInsttNm": "제주특별자치도 제주시",
-    "cntrctInsttJrsdctnDivNm": "지방자치단체",
-    "cntrctInsttChrgDeptNm": "총무과",
-    "cntrctInsttOfclNm": "진승만",
-    "cntrctInsttOfclTelNo": "064-728-2088",
+    "cntrctInsttCd": "1721000",
+    "cntrctInsttNm": "과학기술정보통신부",
+    "cntrctInsttJrsdctnDivNm": "국가기관",
+    "cntrctInsttChrgDeptNm": "운영지원과",
+    "cntrctInsttOfclNm": "손윤진",
+    "cntrctInsttOfclTelNo": "044-202-4133",
     "cntrctInsttOfclFaxNo": "",
-    "dminsttList": "[1^6510000^제주특별자치도 제주시^지방자치단체^^^]",
+    "dminsttList": "[1^1721000^과학기술정보통신부^국가기관^^^]",
     "corpList": "[1^주계약업체^단독^(주)지슨^한동진^대한민국^100^(주)지슨^^2318602547]",
-    "cntrctDtlInfoUrl": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02492531&ctrtChgOrd=00&prcmBsneSeCd=조070001&srchName=ctrtCrst&openUrl=Y",
-    "crdtrNm": "제주시장",
+    "cntrctDtlInfoUrl": "https://www.g2b.go.kr/link/FIUA027_01/single/?ctrtNo=R26TA02512930&ctrtChgOrd=00&prcmBsneSeCd=조070001&srchName=ctrtCrst&openUrl=Y",
+    "crdtrNm": "과학기술정보통신부장관",
     "baseDtls": "추정가격 2천만원 이하 물품 또는 용역",
     "cntrctCnclsMthdNm": "수의계약",
-    "rgstDt": "2026-12-02 10:55:12",
+    "rgstDt": "2026-12-09 15:32:28",
     "chgDt": "",
-    "dfrcmpnstRt": "0.08",
+    "dfrcmpnstRt": "0.075",
     "pubPrcrmntClsfcNo": "",
     "pubPrcrmntClsfcNm": "",
     "pubPrcrmntMidClsfcNm": "",
     "pubPrcrmntLrgClsfcNm": "",
-    "cntrctDate": "2026-12-01",
+    "cntrctDate": "2026-12-09",
     "infoBizYn": "N"
    }
   },
   "award_thng": {
    "ok": 0,
-   "failed": 1,
+   "failed": 0,
    "rows": 0,
    "kw_param": null,
-   "keys": []
+   "keys": [],
+   "variant_totals": {
+    "dt": "getScsbidListSttusThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)"
+   }
   },
   "award_servc": {
    "ok": 0,
@@ -314,13 +317,14 @@
  "errors": [
   "bid_thng 시험: getBidPblancListInfoThngPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden | { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"SERVICE_KEY_IS_NOT_REGIST",
   "bid_servc: 날짜 조건으로 조회되는 자료가 없음 {'dt': 'getBidPblancListInfoServcPPSSrch: 실패 RemoteDisconnected: Remote end closed conne'}",
-  "award_thng 시험: getScsbidListSttusThngPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden | { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTER",
+  "cntrct_thng|불법촬영|2026-12: getCntrctInfoListThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)",
+  "award_thng: 날짜 조건으로 조회되는 자료가 없음 {'dt': 'getScsbidListSttusThngPPSSrch: 실패 URLError: <urlopen error timed out> (60s)'}",
   "award_servc 시험: getScsbidListSttusServcPPSSrch: 실패 HTTPError: HTTP Error 403: Forbidden | { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"SERVICE_KEY_IS_NOT_REGISTE"
  ],
  "stopped": "",
  "rows": 114,
- "api_calls": 151,
- "minutes": 1.9,
+ "api_calls": 148,
+ "minutes": 5.1,
  "keywords": [
   "불법촬영",
   "불법카메라",
@@ -332,5 +336,5 @@
   "부정행위",
   "백도어"
  ],
- "updated_at": "2026-12-27T10:42+09:00"
+ "updated_at": "2026-12-28T11:26+09:00"
 }

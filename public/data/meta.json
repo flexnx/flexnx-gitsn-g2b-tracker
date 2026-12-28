@@ -1,8 +1,8 @@
 {
   "sample": false,
-  "updated_at": "2026-12-27T10:40+09:00",
-  "data_through": "2026-12-26",
-  "rows": 89084,
+  "updated_at": "2026-12-28T11:21+09:00",
+  "data_through": "2026-12-27",
+  "rows": 89085,
   "target_rows": 141,
   "earliest_date": "2023-01-02",
   "company_names": [
@@ -47,7 +47,7 @@
         "인증서버소프트웨어",
         "접근제어"
       ],
-      "rows": 51890
+      "rows": 51891
     },
     {
       "name": "네트워크 보안 장비",
@@ -83,7 +83,7 @@
       "top_classes": [
         [
           "도청방지기",
-          34
+          41
         ]
       ]
     },
@@ -93,7 +93,7 @@
       "top_classes": [
         [
           "도청방지기",
-          34
+          36
         ]
       ]
     },
@@ -103,7 +103,7 @@
       "top_classes": [
         [
           "불법촬영카메라탐지기",
-          222
+          267
         ]
       ]
     },
@@ -113,12 +113,12 @@
       "top_classes": []
     },
     "prdctClsfcNoNm=바이러스보호소프트웨어": {
-      "rows": 51569,
+      "rows": 51576,
       "months": 48,
       "top_classes": [
         [
           "보안소프트웨어",
-          19800
+          20700
         ]
       ]
     },
@@ -128,12 +128,12 @@
       "top_classes": []
     },
     "prdctClsfcNoNm=인증서버소프트웨어": {
-      "rows": 1549,
+      "rows": 1550,
       "months": 48,
       "top_classes": [
         [
           "인증서버소프트웨어",
-          2188
+          2354
         ]
       ]
     },
@@ -148,7 +148,7 @@
       "top_classes": [
         [
           "방화벽장치",
-          15003
+          15823
         ]
       ]
     },
@@ -183,7 +183,7 @@
       "top_classes": [
         [
           "보안용카메라",
-          38217
+          40364
         ],
         [
           "정보통신공사",
@@ -208,12 +208,12 @@
       ]
     },
     "prdctClsfcNoNm=영상감시장치": {
-      "rows": 62569,
+      "rows": 62573,
       "months": 48,
       "top_classes": [
         [
           "영상감시장치",
-          52265
+          54065
         ],
         [
           "융복합영상감시장치",
@@ -227,11 +227,11 @@
       "top_classes": [
         [
           "디지털비디오레코더",
-          13962
+          14382
         ],
         [
           "하드디스크드라이브",
-          5
+          6
         ]
       ]
     },
@@ -241,7 +241,7 @@
       "top_classes": [
         [
           "출입통제시스템",
-          9767
+          10135
         ]
       ]
     },
@@ -260,18 +260,21 @@
   "windows_done": 960,
   "windows_total": 960,
   "this_run": {
-    "ok": 59,
-    "failed": 4,
+    "ok": 53,
+    "failed": 7,
     "stopped": "",
-    "minutes": 10.5,
-    "avg_ok_sec": 4.9
+    "minutes": 12.3,
+    "avg_ok_sec": 4.3
   },
   "errors": [
-    "prdctClsfcNoNm=접근제어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (61s)",
-    "prdctClsfcNoNm=침입방지 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=침입방지 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (61s)",
+    "prdctClsfcNoNm=디지털비디오레코더 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=도청방지기 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=암호화소프트웨어 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=영상감시장치 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=도청방지기 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=암호화소프트웨어 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
     "prdctClsfcNoNm=출입통제시스템 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)"
   ],
   "unmapped_fields": [],
-  "api_calls": 78
+  "api_calls": 74
 }
