@@ -1,8 +1,8 @@
 {
   "sample": false,
-  "updated_at": "2026-12-28T11:21+09:00",
-  "data_through": "2026-12-27",
-  "rows": 89085,
+  "updated_at": "2026-12-29T13:23+09:00",
+  "data_through": "2026-12-28",
+  "rows": 89109,
   "target_rows": 141,
   "earliest_date": "2023-01-02",
   "company_names": [
@@ -36,7 +36,7 @@
         "도청방지기",
         "불법촬영카메라탐지기"
       ],
-      "rows": 181
+      "rows": 182
     },
     {
       "name": "보안 소프트웨어",
@@ -59,7 +59,7 @@
         "네트워크보안",
         "통합위협"
       ],
-      "rows": 11763
+      "rows": 11772
     },
     {
       "name": "물리보안(CCTV·출입통제)",
@@ -71,7 +71,7 @@
         "지문인식",
         "얼굴인식"
       ],
-      "rows": 25231
+      "rows": 25245
     }
   ],
   "makers": 872,
@@ -83,7 +83,7 @@
       "top_classes": [
         [
           "도청방지기",
-          41
+          48
         ]
       ]
     },
@@ -93,17 +93,17 @@
       "top_classes": [
         [
           "도청방지기",
-          36
+          43
         ]
       ]
     },
     "prdctClsfcNoNm=불법촬영카메라탐지기": {
-      "rows": 45,
+      "rows": 46,
       "months": 3,
       "top_classes": [
         [
           "불법촬영카메라탐지기",
-          267
+          313
         ]
       ]
     },
@@ -113,12 +113,12 @@
       "top_classes": []
     },
     "prdctClsfcNoNm=바이러스보호소프트웨어": {
-      "rows": 51576,
+      "rows": 51610,
       "months": 48,
       "top_classes": [
         [
           "보안소프트웨어",
-          20700
+          21600
         ]
       ]
     },
@@ -133,7 +133,7 @@
       "top_classes": [
         [
           "인증서버소프트웨어",
-          2354
+          2520
         ]
       ]
     },
@@ -143,12 +143,12 @@
       "top_classes": []
     },
     "prdctClsfcNoNm=방화벽": {
-      "rows": 12164,
+      "rows": 12175,
       "months": 48,
       "top_classes": [
         [
           "방화벽장치",
-          15823
+          16654
         ]
       ]
     },
@@ -178,12 +178,12 @@
       "top_classes": []
     },
     "prdctClsfcNoNm=보안용카메라": {
-      "rows": 30600,
+      "rows": 30647,
       "months": 48,
       "top_classes": [
         [
           "보안용카메라",
-          40364
+          42558
         ],
         [
           "정보통신공사",
@@ -208,12 +208,12 @@
       ]
     },
     "prdctClsfcNoNm=영상감시장치": {
-      "rows": 62573,
+      "rows": 62655,
       "months": 48,
       "top_classes": [
         [
           "영상감시장치",
-          54065
+          56765
         ],
         [
           "융복합영상감시장치",
@@ -222,26 +222,26 @@
       ]
     },
     "prdctClsfcNoNm=디지털비디오레코더": {
-      "rows": 11973,
+      "rows": 11986,
       "months": 48,
       "top_classes": [
         [
           "디지털비디오레코더",
-          14382
+          15008
         ],
         [
           "하드디스크드라이브",
-          6
+          7
         ]
       ]
     },
     "prdctClsfcNoNm=출입통제시스템": {
-      "rows": 7676,
+      "rows": 7683,
       "months": 48,
       "top_classes": [
         [
           "출입통제시스템",
-          10135
+          10732
         ]
       ]
     },
@@ -260,21 +260,19 @@
   "windows_done": 960,
   "windows_total": 960,
   "this_run": {
-    "ok": 53,
-    "failed": 7,
+    "ok": 55,
+    "failed": 5,
     "stopped": "",
-    "minutes": 12.3,
+    "minutes": 10.5,
     "avg_ok_sec": 4.3
   },
   "errors": [
-    "prdctClsfcNoNm=디지털비디오레코더 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=도청방지기 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=바이러스보호소프트웨어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=침입방지 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
+    "prdctClsfcNoNm=지문인식 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
     "prdctClsfcNoNm=암호화소프트웨어 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=영상감시장치 2026-11: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=도청방지기 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=암호화소프트웨어 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
-    "prdctClsfcNoNm=출입통제시스템 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)"
+    "prdctClsfcNoNm=바이러스보호소프트웨어 2026-10: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)"
   ],
   "unmapped_fields": [],
-  "api_calls": 74
+  "api_calls": 75
 }
