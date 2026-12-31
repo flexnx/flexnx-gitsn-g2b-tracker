@@ -1,7 +1,7 @@
 {
   "sample": false,
-  "updated_at": "2026-12-30T11:54+09:00",
-  "data_through": "2026-12-29",
+  "updated_at": "2026-12-31T11:55+09:00",
+  "data_through": "2026-12-30",
   "rows": 89109,
   "target_rows": 141,
   "earliest_date": "2023-01-02",
@@ -263,11 +263,11 @@
     "ok": 0,
     "failed": 12,
     "stopped": "연속 12회 실패 — API 응답 없음",
-    "minutes": 12.5,
+    "minutes": 12.4,
     "avg_ok_sec": 0.0
   },
   "errors": [
-    "prdctIdntNoNm=지슨 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (61s)",
+    "prdctIdntNoNm=지슨 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
     "prdctClsfcNoNm=도청방지기 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
     "prdctClsfcNoNm=불법촬영카메라탐지기 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
     "prdctClsfcNoNm=보안소프트웨어 2026-12: getDlvrReqDtlInfoList: 실패 URLError: <urlopen error timed out> (60s)",
